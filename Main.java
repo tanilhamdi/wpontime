@@ -50,6 +50,9 @@ void main(String[] args) throws Exception{
    if(args.length != 0){
        if (args[0].equals("-setup")){
            setup = true;
+       }else if(args[0].equals("-help") || args[0].equals("-h") ){
+           help();
+           System.exit(1);
        }
    }
    Settings st = new Settings(setup);
@@ -119,7 +122,7 @@ void main(String[] args) throws Exception{
     configLines = st.scanFile();
     boolean ready = st.cfgCheck(configLines);
 
-    if(ready || args[0].equals("-setup")){
+    if(ready || (args.length > 0 && args[0].equals("-setup"))){
         run(st);
     }
     else {
