@@ -61,13 +61,13 @@ void main(String[] args) throws Exception{
           st.fst_wp_path = darkWp;
           st.scd_wp_path = lightWp;
           List<String> freshLines = st.scanFile();
-          for(int i = 0; i < freshLines.size(); i++){
-            System.out.println("[DEBUG] FreshLines Lines: " + freshLines.get(i));
-          }
+//          for(int i = 0; i < freshLines.size(); i++){
+//            System.out.println("[DEBUG] FreshLines Lines: " + freshLines.get(i));
+//          }
           List<String> finalLines = st.updateWPs(freshLines);
-          for(int i = 0; i < finalLines.size(); i++){
-            System.out.println("[DEBUG] FinalLines Lines: " + finalLines.get(i));
-          }
+//          for(int i = 0; i < finalLines.size(); i++){
+//            System.out.println("[DEBUG] FinalLines Lines: " + finalLines.get(i));
+//          }
           st.overwrite(finalLines);
         }else{
           System.out.println("Unknown option: " + args[0]);

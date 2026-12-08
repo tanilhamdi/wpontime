@@ -196,10 +196,10 @@ try {
 
     }
 
-    for(int j = 0; j < updatedLinesList.size(); j++){
-      System.out.println("[DEBUG] List containers: " + updatedLinesList.get(j));
-    }
-    System.out.println("[DEBUG] updatedList size: " + updatedLinesList.size());
+//    for(int j = 0; j < updatedLinesList.size(); j++){
+//      System.out.println("[DEBUG] List containers: " + updatedLinesList.get(j));
+//    }
+//    System.out.println("[DEBUG] updatedList size: " + updatedLinesList.size());
 
     return updatedLinesList;
   }

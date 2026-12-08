@@ -1,6 +1,6 @@
-[HOURN]: {17};
-[MINUTEN]: {30};
+[HOURN]: {16};
+[MINUTEN]: {0};
 [HOURM]: {7};
-[MINUTEM]: {30};
+[MINUTEM]: {0};
 [WP1]: {/home/unram/wallpapers/darkhaskell.png};
 [WP2]: {/home/unram/wallpapers/whthaskell.jpg};
