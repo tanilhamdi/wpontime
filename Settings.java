@@ -16,9 +16,11 @@ public class Settings {
   String scd_wp_path; // second wallpaper path
   List<String> configLines = new ArrayList<>(); // config lines list
 
-  Settings() {
+  Settings(boolean setup) {
     this.configLines = scanFile();
-    this.cfgAvailable = cfgCheck(configLines);
+    if(setup != true){
+        this.cfgAvailable = cfgCheck(configLines);
+    }
   }
 
   List<String> scanFile(){
@@ -288,7 +290,8 @@ try {
           int ValueEnd = currentLine.indexOf('}');
           String valueString = currentLine.substring(valueStart, ValueEnd);
           if(valueString.isBlank()){
-            System.err.println("[ERROR] config file is corrupted!");
+            System.err.println("[ERROR] config file is corrupted or havent been set up yet!");
+            System.err.println("[INFORMATION] Option -setup can be used to set up the config file");
             System.exit(1);
           }
           int valueInt = Integer.parseInt(valueString);
@@ -301,7 +304,8 @@ try {
           int ValueEnd = currentLine.indexOf('}');
           String valueString = currentLine.substring(valueStart, ValueEnd);
           if(valueString.isBlank()){
-            System.err.println("[ERROR] config file is corrupted!");
+            System.err.println("[ERROR] config file is corrupted or havent been set up yet!");
+            System.err.println("[INFORMATION] Option -setup can be used to set up the config file");
             System.exit(1);
           }
 
@@ -315,7 +319,7 @@ try {
           int ValueEnd = currentLine.indexOf('}');
           String valueString = currentLine.substring(valueStart, ValueEnd);
           if(valueString.isBlank()){
-            System.err.println("[ERROR] config file is corrupted!");
+            System.err.println("[ERROR] config file is corrupted or havent been set up yet!");
             System.exit(1);
           }
 
@@ -329,7 +333,7 @@ try {
           int ValueEnd = currentLine.indexOf('}');
           String valueString = currentLine.substring(valueStart, ValueEnd);
           if(valueString.isBlank()){
-            System.err.println("[ERROR] config file is corrupted!");
+            System.err.println("[ERROR] config file is corrupted or havent been set up yet!");
             System.exit(1);
           }
 
@@ -345,7 +349,7 @@ try {
           //System.out.println("[DEBUG VALUESTRING]: " + valueString);
 
           if(valueString.isBlank()){
-            System.err.println("[ERROR] config file is corrupted!");
+            System.err.println("[ERROR] config file is corrupted or havent been set up yet!");
             System.exit(1);
           }
 
@@ -358,7 +362,7 @@ try {
           String valueString = currentLine.substring(valueStart, ValueEnd);
 
           if(valueString.isBlank()){
-            System.err.println("[ERROR] config file is corrupted!");
+            System.err.println("[ERROR] config file is corrupted or havent been set up yet!");
             System.exit(1);
           }
 

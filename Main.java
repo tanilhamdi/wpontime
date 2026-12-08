@@ -17,9 +17,42 @@ void setWallpaper(String path){
   }
 }
 
+void run(Settings st){
+
+
+
+ LocalDateTime now = LocalDateTime.now();
+  int nowMin    = now.getHour() * 60 + now.getMinute();
+  int startMin  = st.hourN * 60 + st.minuteN;   // beginning of the period
+  int endMin    = st.hourM * 60 + st.minuteM;   // ending of the period
+
+  boolean inPeriod;
+  if (startMin > endMin) {
+    inPeriod = nowMin >= startMin || nowMin < endMin;
+  } else {
+    inPeriod = nowMin >= startMin && nowMin < endMin;
+  }
+
+  if (inPeriod) {
+    setWallpaper(st.fst_wp_path);
+  } else {
+    setWallpaper(st.scd_wp_path);
+  }
+
+}
+
+
 void main(String[] args) throws Exception{
 
-  Settings st = new Settings();
+
+
+   boolean setup = false;
+   if(args.length != 0){
+       if (args[0].equals("-setup")){
+           setup = true;
+       }
+   }
+   Settings st = new Settings(setup);
 
    if (args.length != 0) {
      if (args[0].equals("-help")){
@@ -81,23 +114,17 @@ void main(String[] args) throws Exception{
      }
    }
 
- LocalDateTime now = LocalDateTime.now();
-  int nowMin    = now.getHour() * 60 + now.getMinute();
-  int startMin  = st.hourN * 60 + st.minuteN;   // beginning of the period
-  int endMin    = st.hourM * 60 + st.minuteM;   // ending of the period
 
-  boolean inPeriod;
-  if (startMin > endMin) {
-    inPeriod = nowMin >= startMin || nowMin < endMin;
-  } else {
-    inPeriod = nowMin >= startMin && nowMin < endMin;
-  }
+    List<String> configLines = new ArrayList<>();
+    configLines = st.scanFile();
+    boolean ready = st.cfgCheck(configLines);
 
-  if (inPeriod) {
-    setWallpaper(st.fst_wp_path);
-  } else {
-    setWallpaper(st.scd_wp_path);
-  }
+    if(ready || args[0].equals("-setup")){
+        run(st);
+    }
+    else {
+        System.err.println("[ERROR] config file is corrupted or havent been set up yet!");
+        System.err.println("[INFORMATION] Option -setup can be used to set up the config file");
+        System.exit(1);
+    }
 }
-
-
