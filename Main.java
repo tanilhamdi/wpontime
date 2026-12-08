@@ -52,7 +52,7 @@ void main(String[] args) throws Exception{
            setup = true;
        }else if(args[0].equals("-help") || args[0].equals("-h") ){
            help();
-           System.exit(1);
+           return;
        }
    }
    Settings st = new Settings(setup);
